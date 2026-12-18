@@ -13,12 +13,12 @@ export default {
     }
 
     if (url.pathname.startsWith('/sightread/')) {
-      const appUrl = new URL('/sightread/index.html', url)
+      const appUrl = new URL('/sightread/', url)
       const res = await env.ASSETS.fetch(new Request(appUrl, request))
       return new Response(res.body, { status: 200, headers: res.headers })
     }
 
-    return env.ASSETS.fetch(new Request(new URL('/404.html', url), request)).then(
+    return env.ASSETS.fetch(new Request(new URL('/404', url), request)).then(
       (res) => new Response(res.body, { status: 404, headers: res.headers }),
     )
   },
