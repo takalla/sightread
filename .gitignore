@@ -24,3 +24,7 @@ tsconfig.tsbuildinfo
 
 # downloaded soundfonts (see scripts/download-soundfonts.ts)
 public/soundfonts/
+
+# Cloudflare deploy output
+/dist
+.wrangler

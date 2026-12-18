@@ -16,7 +16,7 @@ export async function loadInstrument(instrument: InstrumentName) {
 
   // Original link:https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/${instrument}-mp3.js
   const soundfontDir = instrument === 'acoustic_grand_piano' ? 'SalC5Light2' : 'FluidR3_GM'
-  const sfFetch = fetch(`/soundfonts/${soundfontDir}/${instrument}-mp3.js`)
+  const sfFetch = fetch(`${import.meta.env.BASE_URL}soundfonts/${soundfontDir}/${instrument}-mp3.js`)
 
   let doneDownloadingRes: any
   downloading[instrument] = new Promise((res) => (doneDownloadingRes = res))

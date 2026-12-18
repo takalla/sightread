@@ -85,7 +85,7 @@ function WhatSection() {
       </p>
       <Sizer height={8} />
       <CaptionedImage
-        src="/images/mode_falling_notes_screenshot.png"
+        src={`${import.meta.env.BASE_URL}images/mode_falling_notes_screenshot.png`}
         caption="Falling Notes with note labels"
         height={1628}
         width={1636}
@@ -103,7 +103,7 @@ function WhatSection() {
       </p>
       <Sizer height={8} />
       <CaptionedImage
-        src="/images/mode_sheet_hero_screenshot.png"
+        src={`${import.meta.env.BASE_URL}images/mode_sheet_hero_screenshot.png`}
         width={1980}
         height={1148}
         caption="Sheet Hero (beta) with note labels"

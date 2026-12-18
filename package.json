@@ -67,7 +67,8 @@
     "prebuild": "bun run download-soundfonts",
     "predev": "bun run download-soundfonts",
     "test": "bun test",
-    "test:watch": "bun test --watch"
+    "test:watch": "bun test --watch",
+    "build:techedge": "bun run build && rm -rf dist && mkdir -p dist && cp -r build/client dist/sightread && cp hosting/index.html hosting/404.html dist/"
   },
   "browserslist": {
     "production": [

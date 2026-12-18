@@ -18,7 +18,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta property="og:title" content="Sightread" />
         <meta property="og:site_name" content="Sightread" />
         <meta property="og:description" content="app for learning piano" />
-        <meta property="og:image" content="/images/mode_falling_notes_screenshot.png" />
+        <meta property="og:image" content={`${import.meta.env.BASE_URL}images/mode_falling_notes_screenshot.png`} />
         <meta
           property="og:image:alt"
           content="Sightread demo displaying falling notes visualization"
@@ -36,22 +36,26 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
 
         {/* Favicons */}
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/favicon.ico" />
+        <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
+        <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
 
         {/* Global Site Tag (gtag.js) - Google Analytics */}
-        <script defer src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '${GA_TRACKING_ID}', {
-      page_path: window.location.pathname,
-    });`,
-          }}
-        />
+        {GA_TRACKING_ID && (
+          <>
+            <script defer src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`} />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '${GA_TRACKING_ID}', {
+          page_path: window.location.pathname,
+        });`,
+              }}
+            />
+          </>
+        )}
 
         {/* Manually inserted styles */}
         <style dangerouslySetInnerHTML={{ __html: styles }} />

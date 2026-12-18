@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Piano</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/sightread/favicon.ico" />
+    <style>
+      :root { color-scheme: light dark; --bg: #f7f5f0; --fg: #1d1b18; --muted: #6b665d; --card: #ffffff; --line: #e4dfd4; --accent: #2f5d50; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #151412; --fg: #f1eee7; --muted: #a39d92; --card: #1f1d1a; --line: #34312c; --accent: #8cc4b2; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; justify-content: center; }
+      main { width: 100%; max-width: 640px; padding: 56px 20px; }
+      h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .lead { color: var(--muted); margin: 0 0 32px; }
+      a.card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; transition: border-color .15s, transform .15s; }
+      a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+      .card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+      .card p { margin: 0; color: var(--muted); }
+      .go { color: var(--accent); font-weight: 600; margin-top: 12px; display: inline-block; }
+      footer { margin-top: 40px; font-size: .85rem; color: var(--muted); }
+      footer a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Piano</h1>
+      <p class="lead">Practice tools.</p>
+      <a class="card" href="/sightread/">
+        <h2>Sightread</h2>
+        <p>Play along with falling notes or simple sheet music. Plug in a MIDI keyboard to check what you play.</p>
+        <span class="go">Open Sightread →</span>
+      </a>
+      <footer>
+        Sightread is free, open-source software by Jake Fried and contributors, licensed under the
+        <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>.
+        Source: <a href="https://github.com/sightread/sightread">original</a> ·
+        <a href="https://github.com/takalla/sightread">this copy</a>.
+      </footer>
+    </main>
+  </body>
+</html>

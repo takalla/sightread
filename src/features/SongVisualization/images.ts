@@ -27,8 +27,8 @@ export function waitForImages(): Promise<void> {
   if (!imagesReadyPromise) {
     imagesReadyPromise = (async () => {
       const [blackKeyRaised, blackKeyPressed] = await Promise.all([
-        loadImage('/images/black-key-raised.png'),
-        loadImage('/images/black-key-pressed.png'),
+        loadImage(`${import.meta.env.BASE_URL}images/black-key-raised.png`),
+        loadImage(`${import.meta.env.BASE_URL}images/black-key-pressed.png`),
       ])
       images = { blackKeyRaised, blackKeyPressed }
     })()

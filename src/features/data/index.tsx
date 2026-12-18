@@ -10,7 +10,7 @@ async function handleSong(response: Response): Promise<Song> {
 }
 
 function getBuiltinSongUrl(id: string) {
-  return `/music/songs/${id}`
+  return `${import.meta.env.BASE_URL}music/songs/${id}`
 }
 
 function getBase64Song(data: string): Song {

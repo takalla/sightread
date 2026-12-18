@@ -1,0 +1,16 @@
+{
+  // Hosts this Sightread copy at piano.techedgeinnovation.com/sightread on Cloudflare Workers.
+  // Built by Workers Builds: `bun run build:techedge`, then `npx wrangler deploy`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sightread",
+  "main": "hosting/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}

@@ -189,11 +189,11 @@ async function getMeasuresForChord(
   clef: Clef,
 ): Promise<Measure[]> {
   const chordAndHighOrLow = irishMidiFiles[chord]
-  let filename = `/music/irish/Right Hand/${chordAndHighOrLow}_Lvl_${level}.mid`
+  let filename = `${import.meta.env.BASE_URL}music/irish/Right Hand/${chordAndHighOrLow}_Lvl_${level}.mid`
   if (clef === 'bass') {
     const chord = chordAndHighOrLow.slice(0, chordAndHighOrLow.indexOf('_'))
     const bassLevel = Math.min(2, level)
-    filename = `/music/irish/Left Hand/${chord.toString()}_Lvl_${bassLevel}_LH.mid`
+    filename = `${import.meta.env.BASE_URL}music/irish/Left Hand/${chord.toString()}_Lvl_${bassLevel}_LH.mid`
   }
 
   return fetch(filename)
