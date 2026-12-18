@@ -7,8 +7,11 @@ async function parseMidiJsSoundfont(text: string): Promise<{ [key: string]: Audi
   var begin = text.indexOf('MIDI.Soundfont.')
   if (begin < 0) throw Error('Invalid MIDI.js Soundfont format:')
   begin = text.indexOf('=', begin) + 2
-  var end = text.lastIndexOf(',')
-  let json: { [key: string]: string } = JSON.parse(text.slice(begin, end) + '}')
+  // The object may or may not end with a trailing comma, depending on how the
+  // soundfont file was generated, so cut at the closing brace and drop any trailing comma.
+  var end = text.lastIndexOf('}')
+  const body = text.slice(begin, end + 1).replace(/,\s*}$/, '}')
+  let json: { [key: string]: string } = JSON.parse(body)
 
   const audioBufferPromises = Object.entries(json).map(async ([key, dataUri]) => {
     const base64 = dataUri.slice(dataUri.indexOf(',') + 1)
